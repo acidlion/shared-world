@@ -174,7 +174,7 @@ export function MediaWorkspace({
 
       if (!result.data) {
         toast.info(
-          "No hay elementos pendientes que coincidan con los filtros actuales."
+          "No hay elementos pendientes ni en progreso que coincidan con los filtros actuales."
         );
         return;
       }
@@ -427,7 +427,7 @@ export function MediaWorkspace({
               <span>Elegido al azar</span>
             </DialogTitle>
             <DialogDescription>
-              Seleccionado únicamente entre los elementos pendientes con tus
+              Seleccionado al azar entre los elementos pendientes y en progreso con tus
               filtros actuales.
             </DialogDescription>
           </DialogHeader>
@@ -437,6 +437,9 @@ export function MediaWorkspace({
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="secondary">
                   {MEDIA_CATEGORY_LABELS[randomPick.category]}
+                </Badge>
+                <Badge variant="outline">
+                  {MEDIA_STATUS_LABELS[randomPick.status]}
                 </Badge>
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                   <UserAvatar
@@ -487,18 +490,20 @@ export function MediaWorkspace({
               Sortear otro
             </Button>
 
-            <Button
-              type="button"
-              onClick={handleStartPickedItem}
-              disabled={isStartingPicked || isPickingRandom}
-            >
-              {isStartingPicked ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Play className="mr-2 h-4 w-4" />
-              )}
-              Empezar ahora
-            </Button>
+            {randomPick?.status === "pending" ? (
+              <Button
+                type="button"
+                onClick={handleStartPickedItem}
+                disabled={isStartingPicked || isPickingRandom}
+              >
+                {isStartingPicked ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Play className="mr-2 h-4 w-4" />
+                )}
+                Empezar ahora
+              </Button>
+            ) : null}
           </DialogFooter>
         </DialogContent>
       </Dialog>

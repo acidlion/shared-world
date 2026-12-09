@@ -266,29 +266,21 @@ export function createMediaService(deps: MediaServiceDependencies = {}) {
     async pickRandomPendingMedia(
       filters: Omit<MediaFiltersServiceInput, "status"> = {}
     ): Promise<MediaItemWithDetails | null> {
-      const parsed = mediaFiltersSchema.safeParse({
+      const allMatching = await this.listMedia({
         ...filters,
-        status: "pending",
+        status: undefined,
       });
 
-      if (!parsed.success) {
-        throw new DomainError(
-          "VALIDATION_ERROR",
-          "Los filtros para la selección aleatoria no son válidos.",
-          formatZodFieldErrors(parsed.error)
-        );
-      }
-
-      const candidates = await mediaRepository.findMany(parsed.data);
+      const candidates = allMatching.filter(
+        (item) => item.status === "pending" || item.status === "in_progress"
+      );
 
       if (candidates.length === 0) {
         return null;
       }
 
-      const rawIndex = Math.floor(random() * candidates.length);
-      const safeIndex = Math.min(candidates.length - 1, Math.max(0, rawIndex));
-
-      return candidates[safeIndex] ?? null;
+      const randomIndex = Math.floor(Math.random() * candidates.length);
+      return candidates[randomIndex] ?? null;
     },
   };
 }
