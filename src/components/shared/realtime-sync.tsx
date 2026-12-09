@@ -8,6 +8,7 @@ const WATCHED_TABLES = [
   "media_items",
   "media_reviews",
   "gastronomy_logs",
+  "date_ideas",
   "users",
 ] as const;
 

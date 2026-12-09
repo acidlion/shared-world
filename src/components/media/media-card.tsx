@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   ExternalLink,
   Film,
+  Gamepad2,
   Loader2,
   MessageSquarePlus,
   Music,
@@ -51,6 +52,7 @@ const CATEGORY_ICONS: Record<MediaCategory, typeof Film> = {
   series: Tv,
   book: BookOpen,
   music: Music,
+  game: Gamepad2,
   other: Sparkles,
 };
 

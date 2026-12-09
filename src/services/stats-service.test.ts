@@ -123,6 +123,6 @@ describe("computeDashboardStats", () => {
     expect(stats.countries.completionPercent).toBe(0);
     expect(stats.media.total).toBe(0);
     expect(stats.countries.byContinent).toHaveLength(6);
-    expect(stats.media.byCategory).toHaveLength(5);
+    expect(stats.media.byCategory).toHaveLength(6);
   });
 });

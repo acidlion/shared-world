@@ -1,5 +1,6 @@
 import type {
   countries,
+  dateIdeas,
   gastronomyLogs,
   mediaItems,
   mediaReviews,
@@ -15,6 +16,7 @@ export const MEDIA_CATEGORIES = [
   "series",
   "book",
   "music",
+  "game",
   "other",
 ] as const;
 export type MediaCategory = (typeof MEDIA_CATEGORIES)[number];
@@ -41,6 +43,7 @@ export const MEDIA_CATEGORY_LABELS: Record<MediaCategory, string> = {
   series: "Serie",
   book: "Libro",
   music: "Música",
+  game: "Videojuego",
   other: "Otro",
 };
 
@@ -59,6 +62,14 @@ export const CONTINENT_LABELS: Record<ContinentCode, string> = {
   antarctica: "Antártida",
 };
 
+export const DATE_STATUSES = ["proposed", "completed"] as const;
+export type DateStatus = (typeof DATE_STATUSES)[number];
+
+export const DATE_STATUS_LABELS: Record<DateStatus, string> = {
+  proposed: "Propuesta",
+  completed: "Realizada",
+};
+
 // ============================================================
 // 2. ENTIDADES BASE (Derivadas del esquema Drizzle)
 // ============================================================
@@ -70,6 +81,7 @@ export type MediaItemRecord = typeof mediaItems.$inferSelect;
 export type MediaReviewRecord = typeof mediaReviews.$inferSelect;
 export type CountryRecord = typeof countries.$inferSelect;
 export type GastronomyLogRecord = typeof gastronomyLogs.$inferSelect;
+export type DateIdeaRecord = typeof dateIdeas.$inferSelect;
 
 // ============================================================
 // 3. MODELOS ENRIQUECIDOS PARA VISTAS Y SERVICIOS
@@ -103,6 +115,10 @@ export interface GastronomyLogWithCreator extends GastronomyLogRecord {
 export interface CountryDetail {
   country: CountryProgress;
   logs: GastronomyLogWithCreator[];
+}
+
+export interface DateIdeaWithCreator extends DateIdeaRecord {
+  creator: UserSummary;
 }
 
 // ============================================================

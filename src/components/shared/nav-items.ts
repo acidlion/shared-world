@@ -1,6 +1,13 @@
-import { Film, Globe, Home, User, type LucideIcon } from "lucide-react";
+import {
+  CalendarHeart,
+  Film,
+  Globe,
+  Home,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 
-export type AppRoute = "/" | "/media" | "/map" | "/profile";
+export type AppRoute = "/" | "/media" | "/map" | "/dates" | "/profile";
 
 export interface AppNavItem {
   href: AppRoute;
@@ -27,6 +34,12 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     label: "Mapa gastronómico",
     shortLabel: "Mapa",
     icon: Globe,
+  },
+  {
+    href: "/dates",
+    label: "Citas",
+    shortLabel: "Citas",
+    icon: CalendarHeart,
   },
   {
     href: "/profile",

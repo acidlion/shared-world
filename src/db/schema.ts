@@ -25,6 +25,7 @@ export const mediaCategoryEnum = pgEnum("media_category", [
   "series",
   "book",
   "music",
+  "game",
   "other",
 ]);
 
@@ -194,7 +195,38 @@ export const gastronomyLogs = pgTable(
 );
 
 // ============================================================
-// 5. VISTA ANALÍTICA PARA EL MAPA Y ESTADÍSTICAS (RF-06, RF-08)
+// 5. VISTA PARA DATE PLANNER
+// ============================================================
+
+export const dateStatusEnum = pgEnum("date_status", ["proposed", "completed"]);
+
+export const dateIdeas = pgTable(
+  "date_ideas",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    title: text("title").notNull(),
+    location: text("location").notNull(),
+    description: text("description"),
+    status: dateStatusEnum("status").notNull().default("proposed"),
+    completedOn: date("completed_on", { mode: "string" }),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("date_ideas_status_idx").on(table.status),
+    index("date_ideas_created_at_idx").on(table.createdAt),
+  ]
+);
+
+// ============================================================
+// 6. VISTA ANALÍTICA PARA EL MAPA Y ESTADÍSTICAS (RF-06, RF-08)
 // ============================================================
 
 export const vCountryProgress = pgView("v_country_progress").as((qb) =>
@@ -231,13 +263,14 @@ export const vCountryProgress = pgView("v_country_progress").as((qb) =>
 );
 
 // ============================================================
-// 6. RELACIONES DE DRIZZLE (Para consultas relacionales tipadas)
+// 7. RELACIONES DE DRIZZLE (Para consultas relacionales tipadas)
 // ============================================================
 
 export const usersRelations = relations(users, ({ many }) => ({
   proposedMediaItems: many(mediaItems),
   mediaReviews: many(mediaReviews),
   gastronomyLogs: many(gastronomyLogs),
+  dateIdeas: many(dateIdeas),
 }));
 
 export const mediaItemsRelations = relations(mediaItems, ({ one, many }) => ({
@@ -273,3 +306,14 @@ export const gastronomyLogsRelations = relations(gastronomyLogs, ({ one }) => ({
     references: [users.id],
   }),
 }));
+
+export const dateIdeasRelations = relations(dateIdeas, ({ one }) => ({
+  creator: one(users, {
+    fields: [dateIdeas.createdBy],
+    references: [users.id],
+  }),
+}));
+
+export type DateStatus = (typeof dateStatusEnum.enumValues)[number];
+export type DateIdea = typeof dateIdeas.$inferSelect;
+export type NewDateIdea = typeof dateIdeas.$inferInsert;

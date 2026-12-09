@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clock,
   Film,
+  Gamepad2,
   Globe,
   Music,
   Sparkles,
@@ -35,6 +36,7 @@ const CATEGORY_ICONS: Record<MediaCategory, typeof Film> = {
   series: Tv,
   book: BookOpen,
   music: Music,
+  game: Gamepad2,
   other: Sparkles,
 };
 
