@@ -267,8 +267,8 @@ export function DatesWorkspace({ items }: DatesWorkspaceProps) {
             Citas e ideas
           </h1>
           <p className="text-sm text-muted-foreground">
-            Propongan planes con lugar y detalles, y registren la fecha cuando
-            los hagan realidad.
+            Puedes proponer planes con lugar y detalles, y registrar la fecha cuando
+            lo hagamos realidad.
           </p>
         </div>
 
