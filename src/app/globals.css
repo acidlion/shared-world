@@ -49,72 +49,97 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Modo claro: base rosa pastel (#F6DCDF / #E9BFC1) + acentos coral (#FF8894 / #FFA1B2) */
+  --background: oklch(0.915 0.03 6);           /* #F6DCDF - Fondo general rosa pastel */
+  --foreground: oklch(0.26 0.045 350);         /* Texto ciruela oscuro para buen contraste */
+
+  --card: oklch(0.98 0.012 6);                 /* Blanco rosado suave para tarjetas */
+  --card-foreground: oklch(0.26 0.045 350);
+
+  --popover: oklch(0.98 0.012 6);
+  --popover-foreground: oklch(0.26 0.045 350);
+
+  --primary: oklch(0.74 0.145 14);             /* #FF8894 - Botones y acciones principales */
+  --primary-foreground: oklch(0.22 0.045 350); /* Texto oscuro legible sobre rosa */
+
+  --secondary: oklch(0.86 0.042 10);           /* Intermedio entre #F6DCDF y #E9BFC1 */
+  --secondary-foreground: oklch(0.28 0.045 350);
+
+  --muted: oklch(0.875 0.036 10);
+  --muted-foreground: oklch(0.47 0.055 345);   /* Subtítulos malva apagado */
+
+  --accent: oklch(0.79 0.125 6);               /* #FFA1B2 - Hover y selecciones suaves */
+  --accent-foreground: oklch(0.24 0.045 350);
+
+  --destructive: oklch(0.51 0.095 20);         /* #A05757 - Terracota pastel */
+  --destructive-foreground: oklch(0.98 0.01 10);
+
+  --border: oklch(0.83 0.045 10);              /* #E9BFC1 - Bordes y divisores */
+  --input: oklch(0.83 0.045 10);               /* #E9BFC1 - Contorno de inputs */
+  --ring: oklch(0.74 0.145 14);                /* #FF8894 - Anillo de foco */
+
+  /* Gráficas y estadísticas (usando el resto de la paleta) */
+  --chart-1: oklch(0.74 0.145 14);             /* #FF8894 */
+  --chart-2: oklch(0.79 0.085 162);            /* #7CCCAA */
+  --chart-3: oklch(0.62 0.075 280);            /* #8485B5 */
+  --chart-4: oklch(0.76 0.085 196);            /* #5CC2C6 */
+  --chart-5: oklch(0.85 0.085 135);            /* #B2DCA1 */
+
+  --sidebar: oklch(0.955 0.018 6);
+  --sidebar-foreground: oklch(0.26 0.045 350);
+  --sidebar-primary: oklch(0.74 0.145 14);
+  --sidebar-primary-foreground: oklch(0.22 0.045 350);
+  --sidebar-accent: oklch(0.875 0.036 10);
+  --sidebar-accent-foreground: oklch(0.26 0.045 350);
+  --sidebar-border: oklch(0.83 0.045 10);
+  --sidebar-ring: oklch(0.74 0.145 14);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Modo oscuro: base morado profundo + acentos rosa pastel (#FFA1B2) y malva (#B16F94) */
+  --background: oklch(0.18 0.042 300);         /* #1E152A - Morado oscuro base */
+  --foreground: oklch(0.95 0.015 340);         /* Blanco rosado suave */
+
+  --card: oklch(0.23 0.048 302);               /* #291E38 - Tarjetas moradas elevadas */
+  --card-foreground: oklch(0.95 0.015 340);
+
+  --popover: oklch(0.23 0.048 302);
+  --popover-foreground: oklch(0.95 0.015 340);
+
+  --primary: oklch(0.79 0.125 6);              /* #FFA1B2 - Rosa pastel luminoso */
+  --primary-foreground: oklch(0.20 0.045 305); /* Morado profundo sobre botón rosa */
+
+  --secondary: oklch(0.30 0.055 305);          /* #392B4D - Morado medio */
+  --secondary-foreground: oklch(0.93 0.02 340);
+
+  --muted: oklch(0.28 0.048 302);              /* #342746 */
+  --muted-foreground: oklch(0.74 0.055 285);   /* Lavanda pastel inspirado en #8485B5 */
+
+  --accent: oklch(0.36 0.075 330);             /* Malva oscuro inspirado en #B16F94 */
+  --accent-foreground: oklch(0.96 0.015 340);
+
+  --destructive: oklch(0.65 0.085 20);         /* #C68483 - Palo de rosa pastel */
+  --destructive-foreground: oklch(0.18 0.04 300);
+
+  --border: oklch(0.34 0.055 305);             /* Borde morado sutil */
+  --input: oklch(0.34 0.055 305);
+  --ring: oklch(0.79 0.125 6);                 /* #FFA1B2 */
+
+  /* Gráficas en modo oscuro */
+  --chart-1: oklch(0.79 0.125 6);              /* #FFA1B2 */
+  --chart-2: oklch(0.79 0.085 162);            /* #7CCCAA */
+  --chart-3: oklch(0.60 0.095 340);            /* #B16F94 */
+  --chart-4: oklch(0.76 0.085 196);            /* #5CC2C6 */
+  --chart-5: oklch(0.62 0.075 280);            /* #8485B5 */
+
+  --sidebar: oklch(0.21 0.045 301);
+  --sidebar-foreground: oklch(0.95 0.015 340);
+  --sidebar-primary: oklch(0.79 0.125 6);
+  --sidebar-primary-foreground: oklch(0.20 0.045 305);
+  --sidebar-accent: oklch(0.30 0.055 305);
+  --sidebar-accent-foreground: oklch(0.95 0.015 340);
+  --sidebar-border: oklch(0.34 0.055 305);
+  --sidebar-ring: oklch(0.79 0.125 6);
 }
 
 @layer base {

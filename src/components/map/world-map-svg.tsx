@@ -158,19 +158,19 @@ function getCountryFillClass(
 
   if (isSelected) {
     return country.isUnlocked
-      ? "fill-emerald-600 dark:fill-emerald-400"
+      ? "fill-[#5CC2C6] dark:fill-[#7CCCAA]"
       : "fill-primary/70";
   }
 
   if (!country.isUnlocked) {
-    return "fill-muted-foreground/20 hover:fill-primary/40 dark:fill-muted-foreground/25 dark:hover:fill-primary/45";
+    return "fill-[#E9BFC1]/75 hover:fill-[#FFA1B2]/60 dark:fill-[#8485B5]/25 dark:hover:fill-[#B16F94]/45";
   }
 
   if (country.visitCount >= 2) {
-    return "fill-emerald-600 hover:fill-emerald-500 dark:fill-emerald-500 dark:hover:fill-emerald-400";
+    return "fill-[#5CC2C6] hover:fill-[#7CCCAA] dark:fill-[#5CC2C6] dark:hover:fill-[#7CCCAA]";
   }
 
-  return "fill-emerald-500 hover:fill-emerald-400 dark:fill-emerald-600 dark:hover:fill-emerald-500";
+  return "fill-[#7CCCAA] hover:fill-[#B2DCA1] dark:fill-[#7CCCAA] dark:hover:fill-[#B2DCA1]";
 }
 
 export function WorldMapSvg({

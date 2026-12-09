@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Espacio privado compartido para nuestra lista multimedia y mapa gastronómico mundial.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#1E152A",
+    theme_color: "#B16F94",
     icons: [
       {
         src: "/icon.svg",
