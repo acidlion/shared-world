@@ -48,9 +48,9 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Lock className="h-5 w-5" />
           </div>
-          <CardTitle className="text-2xl">Shared World</CardTitle>
+          <CardTitle className="text-2xl">Mundo Compartido</CardTitle>
           <CardDescription>
-            Espacio privado para dos usuarios. Ingresa tu correo autorizado para
+            Espacio privado. Ingresa tu correo autorizado para
             recibir un enlace de acceso.
           </CardDescription>
         </CardHeader>
