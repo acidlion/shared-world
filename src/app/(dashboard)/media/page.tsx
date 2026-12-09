@@ -1,19 +1,26 @@
-import { Film } from "lucide-react";
-import { EmptyState, PageHeader } from "@/components/shared";
+import { redirect } from "next/navigation";
+import { MediaWorkspace } from "@/components/media";
+import { getAuthorizedUser } from "@/lib/auth/supabase-server";
+import { userRepo } from "@/repositories";
+import { mediaService } from "@/services";
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const authUser = await getAuthorizedUser();
+
+  if (!authUser) {
+    redirect("/login");
+  }
+
+  const [items, users] = await Promise.all([
+    mediaService.listMedia(),
+    userRepo.findAll(),
+  ]);
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Lista compartida"
-        description="Películas, series, libros, música y recomendaciones pendientes."
-      />
-
-      <EmptyState
-        icon={<Film className="h-6 w-6" />}
-        title="Módulo multimedia listo para la Fase 6"
-        description="Aquí podrás agregar títulos, filtrar por categoría o estado, sortear un pendiente al azar y guardar reseñas independientes."
-      />
-    </div>
+    <MediaWorkspace
+      items={items}
+      users={users}
+      currentUserId={authUser.id}
+    />
   );
 }
