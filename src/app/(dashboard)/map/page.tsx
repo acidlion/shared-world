@@ -1,19 +1,16 @@
-import { Globe } from "lucide-react";
-import { EmptyState, PageHeader } from "@/components/shared";
+import { redirect } from "next/navigation";
+import { MapWorkspace } from "@/components/map";
+import { getAuthorizedUser } from "@/lib/auth/supabase-server";
+import { gastronomyService } from "@/services";
 
-export default function MapPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Mapa gastronómico"
-        description="Explora los países que ya han desbloqueado y su historial de platillos."
-      />
+export default async function MapPage() {
+  const authUser = await getAuthorizedUser();
 
-      <EmptyState
-        icon={<Globe className="h-6 w-6" />}
-        title="Mapa interactivo listo para la Fase 7"
-        description="Aquí renderizaremos el mapamundi SVG con d3-geo, las banderas locales y el panel lateral para registrar cada platillo."
-      />
-    </div>
-  );
+  if (!authUser) {
+    redirect("/login");
+  }
+
+  const countries = await gastronomyService.listCountriesProgress();
+
+  return <MapWorkspace countries={countries} />;
 }
