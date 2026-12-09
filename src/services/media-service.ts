@@ -279,7 +279,7 @@ export function createMediaService(deps: MediaServiceDependencies = {}) {
         return null;
       }
 
-      const randomIndex = Math.floor(Math.random() * candidates.length);
+      const randomIndex = Math.floor(random() * candidates.length);
       return candidates[randomIndex] ?? null;
     },
   };

@@ -152,7 +152,7 @@ describe("mediaService", () => {
     });
   });
 
-  it("fuerza status='pending' en pickRandomPendingMedia y selecciona de forma determinista", async () => {
+  it("incluye pending e in_progress en pickRandomPendingMedia, excluye completed y selecciona de forma determinista", async () => {
     const { mediaRepository, reviewRepository } = createMockRepos();
     const first = buildMediaItem({ id: ITEM_1, title: "Película A" });
     const second = buildMediaItem({ id: ITEM_2, title: "Película B" });
@@ -169,8 +169,9 @@ describe("mediaService", () => {
 
     expect(mediaRepository.findMany).toHaveBeenCalledWith({
       category: "movie",
-      status: "pending",
+      status: undefined,
     });
+    expect(picked?.status).not.toBe("completed");
     expect(picked?.id).toBe(ITEM_2);
   });
 

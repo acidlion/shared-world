@@ -2,7 +2,7 @@
 
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import type { FeatureCollection, Geometry } from "geojson";
-import { Minus, Plus, RotateCcw, Star } from "lucide-react";
+import { Flag, Minus, Plus, RotateCcw, Star } from "lucide-react";
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -26,6 +26,12 @@ interface RenderedCountryPath {
   isoNumeric: string;
   fallbackName: string;
   d: string;
+  bounds: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
 }
 
 interface MapTransform {
@@ -46,6 +52,7 @@ const MIN_SCALE = 1;
 const MAX_SCALE = 6;
 const DRAG_THRESHOLD_PX = 6;
 const ANTARCTICA_NUMERIC_ID = "010";
+const FLAG_UNLOCK_THRESHOLD = 4;
 
 const INITIAL_TRANSFORM: MapTransform = { scale: 1, x: 0, y: 0 };
 
@@ -93,6 +100,7 @@ function buildStaticWorldPaths(): RenderedCountryPath[] {
         return null;
       }
 
+      const [[x0, y0], [x1, y1]] = pathGenerator.bounds(item);
       const rawId = item.id !== undefined ? String(item.id) : "";
       const isoNumeric = rawId.length > 0 ? rawId.padStart(3, "0") : "";
 
@@ -101,6 +109,12 @@ function buildStaticWorldPaths(): RenderedCountryPath[] {
         isoNumeric,
         fallbackName: item.properties?.name ?? "Territorio",
         d,
+        bounds: {
+          x: x0,
+          y: y0,
+          width: Math.max(1, x1 - x0),
+          height: Math.max(1, y1 - y0),
+        },
       };
     })
     .filter((entry): entry is RenderedCountryPath => entry !== null);
@@ -138,6 +152,10 @@ function getCountryFillClass(
     return "fill-muted/60";
   }
 
+  if (country.visitCount >= FLAG_UNLOCK_THRESHOLD) {
+    return isSelected ? "brightness-105" : "hover:brightness-110";
+  }
+
   if (isSelected) {
     return country.isUnlocked
       ? "fill-emerald-600 dark:fill-emerald-400"
@@ -146,10 +164,6 @@ function getCountryFillClass(
 
   if (!country.isUnlocked) {
     return "fill-muted-foreground/20 hover:fill-primary/40 dark:fill-muted-foreground/25 dark:hover:fill-primary/45";
-  }
-
-  if (country.visitCount >= 4) {
-    return "fill-emerald-700 hover:fill-emerald-600 dark:fill-emerald-400 dark:hover:fill-emerald-300";
   }
 
   if (country.visitCount >= 2) {
@@ -187,6 +201,33 @@ export function WorldMapSvg({
     }
     return map;
   }, [countries]);
+
+  const flagPatterns = useMemo(() => {
+    const patterns: Array<{
+      id: string;
+      flagPath: string;
+      bounds: RenderedCountryPath["bounds"];
+    }> = [];
+
+    for (const entry of STATIC_WORLD_PATHS) {
+      if (!entry.isoNumeric) {
+        continue;
+      }
+
+      const country = countryByNumeric.get(entry.isoNumeric);
+      if (!country || country.visitCount < FLAG_UNLOCK_THRESHOLD) {
+        continue;
+      }
+
+      patterns.push({
+        id: `country-flag-${entry.key}`,
+        flagPath: country.flagPath,
+        bounds: entry.bounds,
+      });
+    }
+
+    return patterns;
+  }, [countryByNumeric]);
 
   function zoomBy(factor: number) {
     setTransform((prev) =>
@@ -367,6 +408,33 @@ export function WorldMapSvg({
               : "cursor-default"
           )}
         >
+          <defs>
+            {flagPatterns.map((pattern) => (
+              <pattern
+                key={pattern.id}
+                id={pattern.id}
+                patternUnits="userSpaceOnUse"
+                x={pattern.bounds.x}
+                y={pattern.bounds.y}
+                width={pattern.bounds.width}
+                height={pattern.bounds.height}
+              >
+                <rect
+                  width={pattern.bounds.width}
+                  height={pattern.bounds.height}
+                  className="fill-emerald-700 dark:fill-emerald-400"
+                />
+                <image
+                  href={pattern.flagPath}
+                  x={0}
+                  y={0}
+                  width={pattern.bounds.width}
+                  height={pattern.bounds.height}
+                  preserveAspectRatio="xMidYMid slice"
+                />
+              </pattern>
+            ))}
+          </defs>
           <g transform={svgTransform}>
             {STATIC_WORLD_PATHS.map((entry) => {
               const country = entry.isoNumeric
@@ -375,12 +443,18 @@ export function WorldMapSvg({
               const isSelected = Boolean(
                 country && selectedIso === country.isoCode
               );
+              const hasFlagFill = Boolean(
+                country && country.visitCount >= FLAG_UNLOCK_THRESHOLD
+              );
               const fillClass = getCountryFillClass(country, isSelected);
 
               return (
                 <path
                   key={entry.key}
                   d={entry.d}
+                  fill={
+                    hasFlagFill ? `url(#country-flag-${entry.key})` : undefined
+                  }
                   role={country ? "button" : undefined}
                   tabIndex={country ? 0 : undefined}
                   aria-label={
@@ -416,11 +490,17 @@ export function WorldMapSvg({
                     }
                   }}
                   onPointerLeave={() => setTooltip(null)}
-                  strokeWidth={isSelected ? 1.3 / transform.scale : 0.55 / transform.scale}
+                  strokeWidth={
+                    isSelected
+                      ? 1.3 / transform.scale
+                      : 0.55 / transform.scale
+                  }
                   className={cn(
                     "transition-colors duration-150 outline-none focus-visible:stroke-primary",
                     country
-                      ? "cursor-pointer stroke-background/90 dark:stroke-slate-900"
+                      ? hasFlagFill
+                        ? "cursor-pointer stroke-slate-700/45 dark:stroke-slate-900"
+                        : "cursor-pointer stroke-background/90 dark:stroke-slate-900"
                       : "pointer-events-none stroke-background/50 dark:stroke-slate-900/70",
                     isSelected && "stroke-foreground dark:stroke-white",
                     fillClass
@@ -485,8 +565,8 @@ export function WorldMapSvg({
             <span className="h-3 w-3 rounded-xs bg-emerald-600" />2–3 platillos
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-xs bg-emerald-700 dark:bg-emerald-400" />
-            4+ platillos
+            <Flag className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            4+ platillos (bandera)
           </span>
         </div>
 
