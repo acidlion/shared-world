@@ -83,11 +83,9 @@ export const ratingSchema = z
  */
 export function optionalNullableText(maxLength: number) {
   return z
-    .union([z.string(), z.null(), z.undefined()])
+    .string()
+    .nullable()
     .transform((value) => {
-      if (value === undefined) {
-        return undefined;
-      }
       if (value === null) {
         return null;
       }
@@ -95,21 +93,19 @@ export function optionalNullableText(maxLength: number) {
       return trimmed.length === 0 ? null : trimmed;
     })
     .refine(
-      (value) =>
-        value === undefined || value === null || value.length <= maxLength,
+      (value) => value === null || value.length <= maxLength,
       `No puede exceder ${maxLength} caracteres.`
-    );
+    )
+    .optional();
 }
 
 /**
  * URL opcional con la misma semántica undefined / null que optionalNullableText.
  */
 export const optionalNullableHttpUrl = z
-  .union([z.string(), z.null(), z.undefined()])
+  .string()
+  .nullable()
   .transform((value) => {
-    if (value === undefined) {
-      return undefined;
-    }
     if (value === null) {
       return null;
     }
@@ -117,9 +113,10 @@ export const optionalNullableHttpUrl = z
     return trimmed.length === 0 ? null : trimmed;
   })
   .refine(
-    (value) => value === undefined || value === null || isSafeHttpUrl(value),
+    (value) => value === null || isSafeHttpUrl(value),
     "La URL debe ser válida y comenzar con http:// o https://."
-  );
+  )
+  .optional();
 
 /**
  * Convierte los errores de Zod en un diccionario { campo: [mensajes] }

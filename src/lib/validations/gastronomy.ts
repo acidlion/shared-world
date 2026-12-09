@@ -13,11 +13,7 @@ const dishNameSchema = z
   .min(1, "El nombre del platillo es obligatorio.")
   .max(150, "El nombre del platillo no puede exceder 150 caracteres.");
 
-const optionalNullableRating = z.union([
-  ratingSchema,
-  z.null(),
-  z.undefined(),
-]);
+const optionalNullableRating = ratingSchema.nullable().optional();
 
 /**
  * Registro de una experiencia gastronómica asociada a un país (RF-06 / RF-07).
