@@ -1,4 +1,15 @@
-import { ArrowRight, CheckCircle2, Clock, Film, Globe, Utensils } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Film,
+  Globe,
+  Music,
+  Sparkles,
+  Tv,
+  Utensils,
+} from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/shared";
@@ -13,7 +24,19 @@ import {
 import { getAuthorizedUser } from "@/lib/auth/supabase-server";
 import { userRepo } from "@/repositories";
 import { statsService } from "@/services";
-import { CONTINENT_LABELS } from "@/types";
+import {
+  CONTINENT_LABELS,
+  MEDIA_CATEGORY_LABELS,
+  type MediaCategory,
+} from "@/types";
+
+const CATEGORY_ICONS: Record<MediaCategory, typeof Film> = {
+  movie: Film,
+  series: Tv,
+  book: BookOpen,
+  music: Music,
+  other: Sparkles,
+};
 
 export default async function DashboardHomePage() {
   const authUser = await getAuthorizedUser();
@@ -33,6 +56,11 @@ export default async function DashboardHomePage() {
   const activeContinents = stats.countries.byContinent.filter(
     (entry) => entry.totalCountries > 0
   );
+
+  const mediaCompletionPercent =
+    stats.media.total > 0
+      ? Math.round((stats.media.completed / stats.media.total) * 100)
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -80,7 +108,7 @@ export default async function DashboardHomePage() {
         </Link>
       </div>
 
-      {/* Indicadores clave conectados en vivo a PostgreSQL */}
+      {/* Indicadores clave */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -143,49 +171,97 @@ export default async function DashboardHomePage() {
           <CardContent>
             <div className="text-2xl font-bold">{stats.media.completed}</div>
             <p className="mt-1 text-xs text-muted-foreground">
-              De {stats.media.total} elementos totales
+              De {stats.media.total} elementos ({mediaCompletionPercent}%)
             </p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Progreso por continente */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <CardTitle>Progreso por continente</CardTitle>
-              <CardDescription>
-                Países desbloqueados sobre el total disponible en cada región.
-              </CardDescription>
-            </div>
-            <Badge variant="secondary">
-              {stats.countries.completionPercent}% global
-            </Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {activeContinents.map((entry) => (
-            <div key={entry.continent} className="space-y-1.5">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">
-                  {CONTINENT_LABELS[entry.continent]}
-                </span>
-                <span className="text-muted-foreground">
-                  {entry.unlockedCountries} / {entry.totalCountries} (
-                  {entry.completionPercent}%)
-                </span>
+      {/* Desgloses detallados: geográfico y multimedia */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <CardTitle>Progreso por continente</CardTitle>
+                <CardDescription>
+                  Países desbloqueados sobre el total de cada región.
+                </CardDescription>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${entry.completionPercent}%` }}
-                />
-              </div>
+              <Badge variant="secondary">
+                {stats.countries.completionPercent}% global
+              </Badge>
             </div>
-          ))}
-        </CardContent>
-      </Card>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {activeContinents.map((entry) => (
+              <div key={entry.continent} className="space-y-1.5">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium">
+                    {CONTINENT_LABELS[entry.continent]}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {entry.unlockedCountries} / {entry.totalCountries} (
+                    {entry.completionPercent}%)
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-emerald-500 transition-all"
+                    style={{ width: `${entry.completionPercent}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <CardTitle>Lista por categoría</CardTitle>
+                <CardDescription>
+                  Avance de completados frente al total de cada formato.
+                </CardDescription>
+              </div>
+              <Badge variant="secondary">
+                {stats.media.completed} / {stats.media.total}
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {stats.media.byCategory.map((entry) => {
+              const Icon = CATEGORY_ICONS[entry.category];
+              const percent =
+                entry.total > 0
+                  ? Math.round((entry.completed / entry.total) * 100)
+                  : 0;
+
+              return (
+                <div key={entry.category} className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="inline-flex items-center gap-2 font-medium">
+                      <Icon className="h-4 w-4 text-muted-foreground" />
+                      <span>{MEDIA_CATEGORY_LABELS[entry.category]}</span>
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {entry.completed} comp. · {entry.inProgress} en curso ·{" "}
+                      {entry.pending} pend.
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all"
+                      style={{ width: `${percent}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

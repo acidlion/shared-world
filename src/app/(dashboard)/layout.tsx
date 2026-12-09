@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { AppHeader, MobileBottomNav } from "@/components/shared";
+import { AppHeader, MobileBottomNav, RealtimeSync } from "@/components/shared";
 import { getAuthorizedUser } from "@/lib/auth/supabase-server";
 import { userRepo } from "@/repositories";
 
@@ -21,6 +21,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/20">
+      <RealtimeSync />
       <AppHeader displayName={displayName} email={email} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-10">

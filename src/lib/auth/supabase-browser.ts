@@ -1,17 +1,9 @@
 import { createBrowserClient } from "@supabase/ssr";
-import type { SupabaseClient } from "@supabase/supabase-js";
-
-// Instancia reutilizada en el navegador para evitar múltiples clientes en memoria
-let browserClient: SupabaseClient | undefined;
 
 /**
- * Devuelve un cliente singleton de Supabase configurado para componentes "use client".
+ * Crea un cliente de Supabase para componentes de cliente (usado en Realtime).
  */
-export function createSupabaseBrowserClient(): SupabaseClient {
-  if (browserClient) {
-    return browserClient;
-  }
-
+export function createSupabaseBrowserClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -21,6 +13,5 @@ export function createSupabaseBrowserClient(): SupabaseClient {
     );
   }
 
-  browserClient = createBrowserClient(supabaseUrl, supabaseAnonKey);
-  return browserClient;
+  return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }

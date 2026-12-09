@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   },
   description:
     "Espacio privado compartido para nuestra lista multimedia y mapa gastronómico mundial.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const viewport: Viewport = {
